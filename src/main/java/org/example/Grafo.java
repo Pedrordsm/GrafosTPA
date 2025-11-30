@@ -39,6 +39,7 @@ public class Grafo<T> {
                 return v;
             }
         }
+        //não achou
         return null;
     }
 
@@ -46,17 +47,72 @@ public class Grafo<T> {
         Vertice<T> verticeOrigem, verticeDestino;
         Aresta<T> novaAresta;
 
+        //obtem a origem da aresta a ser inserida
         verticeOrigem = obterVertice(origem);
+        // se nulo é pq não tem origem ainda, ai adiciona
         if (verticeOrigem == null){
+            //cria vertice e salva na variavel
             verticeOrigem = adicionarVertice(origem);
         }
+        //obtem o destino da aresta a ser inserida
         verticeDestino = obterVertice(destino);
+        // se nulo é pq nao tem destino ainda, ai adiciona
         if (verticeDestino == null){
+            //cria vertice e salva na variavel
             verticeDestino = adicionarVertice(destino);
         }
 
+        //cria nova aresta com os vertices novos  e peso
+        // se o vertice ja existisse ia só adicionar aqui mesmo
         novaAresta = new Aresta<T>(verticeOrigem, verticeDestino, peso);
+        // atualiza a lista de arestas
         this.arestas.add(novaAresta);
+    }
+
+    public void buscaEmLargura(){
+        ArrayList<Vertice<T>> marcados = new ArrayList<Vertice<T>>();
+        ArrayList<Vertice<T>> fila = new ArrayList<Vertice<T>>();
+        // primeiro vertice do grafo
+        Vertice<T> atual = this.vertices.get(0);
+        fila.add(atual);
+        // loop para iterar enquanto tiver vertices na fila
+        while (fila.size() > 0){
+            atual = fila.get(0);  //pega o primeiro da fila
+            fila.remove(0); //remove da fila
+            marcados.add(atual);  //marca como visitado
+            //print da busca
+            System.out.println(atual.getValor());
+
+            //lista de possiveis destinos -> função retorna as arestas que tem os possiveis destinos do vertice atual
+            ArrayList<Aresta<T>> destinos = this.obterDestinos(atual);
+            Vertice<T> proximo;
+
+            //itera para cada possivel destino
+            for (int i = 0; i < destinos.size(); i++) {
+                //salva vertice de destino do destino atual
+                proximo = destinos.get(i).getDestino();
+                //se o vertice nao foi visitado e não esta na fila adiciona na fila
+                if (!marcados.contains(proximo) && !fila.contains(proximo)) {
+                    fila.add(proximo);
+                }
+            }
+        }
+    }
+    private ArrayList<Aresta<T>> obterDestinos(Vertice<T> v){
+        //lista de destinos
+        ArrayList<Aresta<T>> destinos = new ArrayList<Aresta<T>>();
+        Aresta<T> atual;
+        //itera baseado na quantidade de arestas do grafo
+        for (int i = 0; i < this.arestas.size(); i++){
+            // define como atual a aresta da posicao [i]
+            atual = this.arestas.get(i);
+            // se o vertice origem da aresta atual for igual ao vertice recebido
+            // então a aresta atual é um dos destinos possíveis do vertice recebido
+            if(atual.getOrigem().equals(v))
+                // add na lista de destinos
+                destinos.add(atual);
+        }
+        return destinos;
     }
 
     private ArrayList<Aresta<T>> algoritmoPrim() {
