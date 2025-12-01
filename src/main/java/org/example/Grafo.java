@@ -62,7 +62,7 @@ public class Grafo<T> {
         this.arestas.add(novaAresta);
     }
 
-    private ArrayList<Aresta<T>> algoritmoPrim() {
+    public String algoritmoPrim() {
 
 
         // Verifica se a lista de vertices esta vazia (return null se está)
@@ -124,12 +124,12 @@ public class Grafo<T> {
                 arestasPeso.remove(menorAresta);
             } else {
                 // Nao foi definida uma aresta de menor tamanho, ou seja, algo deu errado!!!
-                return null;
+                return resultadoFinalPrim(null);
             }
 
         }
 
-        return arvoreGMin;
+        return resultadoFinalPrim(arvoreGMin);
     }
 
 
@@ -245,6 +245,18 @@ public class Grafo<T> {
 
         return rotaFinalDijkstra(peso.get(indicevDestino), antecessor , indicevDestino, indicevOrigem );
 
+    }
+    private String resultadoFinalPrim(ArrayList<Aresta<T>> lista){
+        StringBuilder resultado = new StringBuilder();
+        if (lista == null){
+            return "O Grafo em questão tem vertices desconexos.";
+        }
+        for (Aresta<T> aresta : lista){
+            resultado.append(aresta.getOrigem().getValor().toString());
+            resultado.append(" -> ");
+            resultado.append(aresta.getDestino().getValor().toString());
+        }
+        return resultado.toString();
     }
 
 
