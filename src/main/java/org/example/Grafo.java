@@ -1,6 +1,9 @@
 package org.example;
 
 import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Stack;
 
 public class Grafo<T> {
     private ArrayList<Aresta<T>> arestas;
@@ -127,6 +130,121 @@ public class Grafo<T> {
         }
 
         return arvoreGMin;
+    }
+
+
+
+    private String rotaFinalDijkstra(float peso, ArrayList<Aresta<T>> caminho, int destino, int origem) {
+        StringBuilder resultado = new StringBuilder();
+        resultado.append("Rota ");
+        int atual = destino;
+        Stack<String> rota = new Stack<>();
+        rota.add(caminho.get(atual).getDestino().getValor().toString());
+        while (atual!= origem){
+            rota.add(caminho.get(atual).getOrigem().getValor().toString());
+            atual = this.vertices.indexOf(caminho.get(atual).getOrigem());
+        }
+
+        if (caminho.get(destino)!= null){
+            while(!rota.empty()){
+                resultado.append(rota.pop());
+                if (rota.size()>0){
+                    resultado.append(" -> ");
+                }
+            }
+        }
+        resultado.append(" Custo : ");
+        resultado.append(peso);
+        return resultado.toString();
+    }
+
+    public String algoritmoDijkstra(T origem , T destino){
+        //Verifica se o destino nao é igual a origem
+        if(origem.equals(destino)){ return origem.toString()+" -> "+ destino.toString() + " custo = 0"; }
+        ArrayList<Boolean> visititados = new ArrayList<>();
+        ArrayList<Aresta<T>> antecessor = new ArrayList<>();
+        ArrayList<Float> peso = new ArrayList<>();
+        float menorRotaEncontrada = Float.MAX_VALUE;
+
+        //Controle de vetice sendo percorrido
+        Vertice<T> vAtual = this.obterVertice(origem);
+        int indicevAtual = this.vertices.indexOf(this.obterVertice(origem));
+        int indicerVAnalizado ;
+        int indicevDestino = this.vertices.indexOf(this.obterVertice(destino));
+        //System.out.println(indicevDestino);
+        int indicevOrigem = indicevAtual;
+
+        if (vAtual == null){
+            return "Origem desconhecida ou não encontrada.";
+        }
+        if (this.obterVertice(destino) == null){
+            return "Destino desconhecido ou não encontrado.";
+        }
+
+        for(Vertice<T> vertice : this.vertices){
+
+            //System.out.println(vertice.getValor());
+            //iniciando os valores das listas com o indice da lista de vertices
+            antecessor.add(null);
+            peso.add(Float.MAX_VALUE);
+            visititados.add(false);
+
+        }
+        peso.set(indicevAtual,(float) 0);
+        while (true){
+            // verificando caminhos apartir do nó com menor distancia da origem :)
+            for (Aresta<T> a : this.arestas){
+                // Apos encontrar uma aresta que saia do nó com menor distancia da origem
+                if (a.getOrigem().getValor().equals(vAtual.getValor())){
+                    //capturando indice do destino
+                    indicerVAnalizado = this.vertices.indexOf(a.getDestino());
+                    //varifica se a rota que ele possuí e menor que a nova rota
+                    if (a.getPeso()+peso.get(indicevAtual) < peso.get(indicerVAnalizado) ){
+                        //atualizando valores no indice do objeto que esta sendo analisado
+                        peso.set(indicerVAnalizado, a.getPeso()+ peso.get(indicevAtual) );
+                        antecessor.set(indicerVAnalizado, a);
+                        //atualiza valor da menor rota encontrada
+                        if ( a.getDestino().equals(this.vertices.get(indicevDestino)) && peso.get(indicerVAnalizado) < menorRotaEncontrada){
+                            menorRotaEncontrada = peso.get(indicerVAnalizado);
+                            System.out.println(menorRotaEncontrada);
+                        }
+                    }
+                }
+            }
+            visititados.set(indicevAtual, true);
+            //candidato a ser proximo escolhido para ser mapeado
+            Vertice<T> sucessor = null;
+            int indiceSucessor = 0;
+            //Econtrando o novo nó com menor distancia da origem
+            for (int i =0 ; i <= this.vertices.size()-1; i++){
+                if (antecessor.get(i) != null && !visititados.get(i) ){
+                    if (sucessor == null && !this.vertices.get(i).getValor().equals(this.vertices.get(indicevDestino).getValor()) ){
+                        sucessor = this.vertices.get(i);
+
+                        indiceSucessor = i;
+                    }else if( peso.get(indiceSucessor)>peso.get(i) && peso.get(indiceSucessor)< menorRotaEncontrada && !sucessor.getValor().equals(this.vertices.get(indicevDestino))){
+                        sucessor = this.vertices.get(i);
+
+                        indiceSucessor = i;
+                    }
+                    if (peso.get(indiceSucessor) > menorRotaEncontrada){
+                        sucessor = null;
+                    }
+                }
+            }
+
+            if (sucessor==null){
+                break;
+            }
+            indicevAtual = indiceSucessor;
+            vAtual = this.vertices.get(indicevAtual);
+            System.out.println( vAtual.getValor());
+
+        }
+
+
+        return rotaFinalDijkstra(peso.get(indicevDestino), antecessor , indicevDestino, indicevOrigem );
+
     }
 
 
