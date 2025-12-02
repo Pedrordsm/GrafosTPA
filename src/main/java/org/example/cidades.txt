@@ -1,0 +1,195 @@
+São Paulo
+Rio de Janeiro
+429
+Rio de Janeiro
+Belo Horizonte
+434
+Belo Horizonte
+Brasília
+716
+Brasília
+Salvador
+1446
+Salvador
+Recife
+839
+Recife
+Fortaleza
+800
+Fortaleza
+Manaus
+3378
+Manaus
+Belém
+3285
+Belém
+São Luís
+806
+São Luís
+Teresina
+446
+Teresina
+Fortaleza
+634
+São Paulo
+Curitiba
+408
+Curitiba
+Florianópolis
+300
+Florianópolis
+Porto Alegre
+476
+Porto Alegre
+Curitiba
+711
+Belo Horizonte
+Vitória
+524
+Vitória
+Rio de Janeiro
+521
+São Paulo
+Brasília
+1015
+Brasília
+Goiânia
+209
+Goiânia
+Cuiabá
+934
+Cuiabá
+Campo Grande
+694
+Campo Grande
+São Paulo
+1014
+Salvador
+Belo Horizonte
+1372
+Recife
+Maceió
+285
+Maceió
+Aracaju
+294
+Aracaju
+Salvador
+356
+Porto Alegre
+Florianópolis
+476
+Florianópolis
+Curitiba
+300
+Curitiba
+São Paulo
+408
+São Paulo
+Rio de Janeiro
+429
+Rio de Janeiro
+Vitória
+521
+Brasília
+Cuiabá
+1133
+Cuiabá
+Porto Velho
+1456
+Porto Velho
+Manaus
+901
+Manaus
+Boa Vista
+785
+Fortaleza
+Natal
+537
+Natal
+João Pessoa
+185
+João Pessoa
+Recife
+118
+São Luís
+Belém
+806
+Belém
+Macapá
+331
+Macapá
+Manaus
+1098
+Campo Grande
+Cuiabá
+694
+Campo Grande
+Dourados
+139
+Dourados
+Ponta Porã
+135
+Brasília
+Palmas
+973
+Palmas
+São Luís
+1148
+Goiânia
+Uberlândia
+525
+Uberlândia
+Belo Horizonte
+552
+São Paulo
+Ribeirão Preto
+313
+Ribeirão Preto
+Uberaba
+240
+Uberaba
+Uberlândia
+164
+Belo Horizonte
+Juiz de Fora
+283
+Juiz de Fora
+Rio de Janeiro
+179
+Vitória
+Belo Horizonte
+524
+Salvador
+Aracaju
+356
+Aracaju
+Maceió
+294
+Recife
+João Pessoa
+118
+João Pessoa
+Natal
+185
+Fortaleza
+Teresina
+634
+Teresina
+São Luís
+446
+Manaus
+Belém
+3285
+Belém
+São Luís
+806
+Porto Alegre
+Santa Maria
+286
+Santa Maria
+Passo Fundo
+289
+Passo Fundo
+Florianópolis
+463

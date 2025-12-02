@@ -10,13 +10,12 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
 
-
         Grafo<String> grafoCidades = new Grafo<>();
         try{
             String cidade1;
             String cidade2;
             float peso;
-            File arquivoTestes = new File("test.txt");
+            File arquivoTestes = new File("cidades.txt");
             Scanner scan = new Scanner(arquivoTestes);
             while (scan.hasNextLine()){
                 cidade1 = scan.nextLine().trim();
@@ -61,7 +60,7 @@ public class Main {
                     if (opcao == 3) {
                         System.out.println("Digite o nome da cidade de origem:");
                         String nomeCidadeOrigem = scanner.nextLine().trim();
-                        System.out.println("Digite o nome da cidade de origem:");
+                        System.out.println("Digite o nome da cidade de destino:");
                         String nomeCidadeDestino = scanner.nextLine().trim();
                         System.out.println( grafoCidades.algoritmoDijkstra( nomeCidadeOrigem, nomeCidadeDestino ) );
 
